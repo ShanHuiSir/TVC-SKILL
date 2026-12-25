@@ -1,0 +1,160 @@
+{
+  "pack_id": "pack_01_eight_act_fastcut",
+  "version": "1.0.0",
+  "title": "Eight-Act Fast-Cut Commercial",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 50,
+    "total_duration_sec": 22.68,
+    "total_frames": 1134,
+    "typography_safe_top_ratio": 0.26
+  },
+  "transitions": [
+    {
+      "id": "linear_wipe_7f",
+      "frames": 7,
+      "duration_sec": 0.14,
+      "description": "Left-to-right crisp linear wipe revealing color block and break-frame ingredient"
+    },
+    {
+      "id": "text_slide_6f",
+      "frames": 6,
+      "duration_sec": 0.12,
+      "description": "Fast typography slide-in immediately after hard cut"
+    },
+    {
+      "id": "elevator_swap_5f",
+      "frames": 5,
+      "duration_sec": 0.10,
+      "description": "Bottom 50% tabletop locked; dual SKUs swap vertically with subtle spring bounce"
+    },
+    {
+      "id": "whip_blur_4f",
+      "frames": 4,
+      "duration_sec": 0.08,
+      "description": "Three-column scroll accelerates sharply into directional motion blur into final KV"
+    }
+  ],
+  "acts": [
+    {
+      "id": "S1",
+      "name": "Suspense Hook",
+      "start_sec": 0.0,
+      "end_sec": 1.84,
+      "duration_sec": 1.84,
+      "layer": "static_code",
+      "text_allowed": false,
+      "transition_out": "linear_wipe_7f",
+      "notes": "Dual hero products floating cleanly; zero text to hook eyes immediately."
+    },
+    {
+      "id": "S2",
+      "name": "Ingredient Impact 1 (Break-Frame)",
+      "start_sec": 1.84,
+      "end_sec": 3.84,
+      "duration_sec": 2.0,
+      "layer": "static_code",
+      "text_allowed": true,
+      "transition_out": "text_slide_6f",
+      "notes": "4K hero ingredient + cutout breaking frame edges over brand-derived matte block."
+    },
+    {
+      "id": "S3",
+      "name": "Ingredient Impact 2 (High-Speed Drop / Slice)",
+      "start_sec": 3.84,
+      "end_sec": 5.88,
+      "duration_sec": 2.04,
+      "layer": "veo_clip",
+      "veo_slot": "veo_s3",
+      "aspect_ratio": "9:16",
+      "default_batch": 1,
+      "high_risk_batch": 3,
+      "text_allowed": true,
+      "transition_out": "text_slide_6f",
+      "notes": "1000fps macro splash, underwater plunge, or gloved knife slice; clean top 26%."
+    },
+    {
+      "id": "S4",
+      "name": "Ingredient Impact 3 (Macro Array / Tumble)",
+      "start_sec": 5.88,
+      "end_sec": 7.92,
+      "duration_sec": 2.04,
+      "layer": "veo_clip",
+      "veo_slot": "veo_s4",
+      "aspect_ratio": "9:16",
+      "default_batch": 1,
+      "high_risk_batch": 2,
+      "text_allowed": true,
+      "transition_out": "text_slide_6f",
+      "notes": "Dry roasted beans/nuts tumble, solid curd scoop, or macro hero array."
+    },
+    {
+      "id": "S5",
+      "name": "Ingredient Impact 4 (Silky Wave / Glaze)",
+      "start_sec": 7.92,
+      "end_sec": 9.64,
+      "duration_sec": 1.72,
+      "layer": "veo_clip",
+      "veo_slot": "veo_s5",
+      "aspect_ratio": "9:16",
+      "default_batch": 1,
+      "high_risk_batch": 2,
+      "text_allowed": true,
+      "transition_out": "hard_cut",
+      "notes": "Lush milk/tea wave, honey ribbon, or textured sauce surge with pure foley."
+    },
+    {
+      "id": "S6A",
+      "name": "Split-Screen Showcase — SKU 1",
+      "start_sec": 9.64,
+      "end_sec": 12.24,
+      "duration_sec": 2.60,
+      "layer": "hybrid_split",
+      "veo_slot": "veo_s6a_top",
+      "aspect_ratio": "16:9",
+      "default_batch": 1,
+      "high_risk_batch": 2,
+      "text_allowed": true,
+      "transition_out": "elevator_swap_5f",
+      "notes": "Top 50%: 16:9 Veo horizontal fluid/macro backdrop. Bottom 50%: locked 90-deg full-bleed tabletop. Foreground: SKU 1 4K cutout."
+    },
+    {
+      "id": "S6B",
+      "name": "Split-Screen Showcase — SKU 2",
+      "start_sec": 12.24,
+      "end_sec": 15.04,
+      "duration_sec": 2.80,
+      "layer": "hybrid_split",
+      "veo_slot": "veo_s6b_top",
+      "aspect_ratio": "16:9",
+      "default_batch": 1,
+      "high_risk_batch": 2,
+      "text_allowed": true,
+      "transition_out": "hard_cut",
+      "notes": "Bottom 50% tabletop stays locked; SKU 2 enters via 5f vertical elevator swap over 16:9 Veo backdrop."
+    },
+    {
+      "id": "S7",
+      "name": "Three-Column Climax",
+      "start_sec": 15.04,
+      "end_sec": 17.36,
+      "duration_sec": 2.32,
+      "layer": "static_code",
+      "text_allowed": false,
+      "transition_out": "whip_blur_4f",
+      "notes": "Three vertical counter-scrolling columns aligning half-product cutouts cleanly with half-ingredient macros."
+    },
+    {
+      "id": "S8",
+      "name": "Hero KV Lockup",
+      "start_sec": 17.36,
+      "end_sec": 22.68,
+      "duration_sec": 5.32,
+      "layer": "static_code",
+      "text_allowed": true,
+      "transition_out": "none",
+      "notes": "Dual hero SKUs centered side-by-side with brand mark and campaign tagline held ~5s for strong recall."
+    }
+  ]
+}

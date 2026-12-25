@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-07/schema",
+  "title": "Pack 01 Brand-Neutral TVC Configuration",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "brand",
+    "skus",
+    "palette",
+    "typography",
+    "assets",
+    "veo_clips",
+    "audio",
+    "acts_copy"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "const": "pack_01_eight_act_fastcut"
+    },
+    "brand": {
+      "type": "object",
+      "required": ["name", "campaign_tagline", "category", "official_reference_notes"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "english_name": { "type": "string" },
+        "campaign_tagline": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": ["beverage", "solid_dessert", "bakery", "hybrid_drink_bakery", "cosmetics", "tech", "apparel", "other"]
+        },
+        "official_reference_notes": {
+          "type": "string",
+          "description": "Verified ingredients, packaging logo details, and seasonal campaign poster notes."
+        }
+      }
+    },
+    "skus": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "texture_tier", "cutout_path", "needs_i2v_first_frame"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "texture_tier": {
+            "type": "string",
+            "enum": ["thin_liquid", "thick_sauce", "solid_curd", "whipped_cream", "dry_solid", "non_food"]
+          },
+          "cutout_path": { "type": "string" },
+          "needs_i2v_first_frame": { "type": "boolean" }
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["background_hex", "surface_hex", "text_primary_hex", "accent_hex"],
+      "properties": {
+        "background_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "surface_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text_primary_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text_on_video_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["display_font_path", "display_font_name"],
+      "properties": {
+        "display_font_path": { "type": "string" },
+        "display_font_name": { "type": "string" },
+        "body_font_path": { "type": "string" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["tabletop_90deg_path", "hero_ingredient_cutout_paths"],
+      "properties": {
+        "tabletop_90deg_path": { "type": "string" },
+        "brand_logo_path": { "type": "string" },
+        "hero_ingredient_cutout_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "veo_clips": {
+      "type": "object",
+      "required": ["veo_s3", "veo_s4", "veo_s5", "veo_s6a_top", "veo_s6b_top"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["video_path", "trim_start_sec", "trim_end_sec", "aspect_ratio", "foley_clean"],
+        "properties": {
+          "video_path": { "type": "string" },
+          "trim_start_sec": { "type": "number", "minimum": 0 },
+          "trim_end_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9"] },
+          "generation_mode": { "type": "string", "enum": ["t2v", "i2v_first_frame"] },
+          "foley_clean": { "type": "boolean" },
+          "foley_wav_path": { "type": "string" }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["bgm_path", "bgm_auditioned_20s"],
+      "properties": {
+        "bgm_path": { "type": "string" },
+        "bgm_bpm": { "type": "number" },
+        "bgm_auditioned_20s": { "type": "boolean" },
+        "ducking_db": { "type": "number" }
+      }
+    },
+    "acts_copy": {
+      "type": "object",
+      "required": ["S2", "S3", "S4", "S5", "S6A", "S6B", "S8"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["headline"],
+        "properties": {
+          "headline": { "type": "string" },
+          "subline": { "type": "string" }
+        }
+      }
+    }
+  }
+}

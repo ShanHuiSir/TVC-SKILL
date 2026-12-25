@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "default_pack": "pack_01_eight_act_fastcut",
+  "packs": [
+    {
+      "id": "pack_01_eight_act_fastcut",
+      "code": "pack_01",
+      "name": "Eight-Act Fast-Cut Commercial (八幕高能快剪)",
+      "duration_sec": 22.68,
+      "fps": 50,
+      "resolution": "1080x1920",
+      "aspect_ratio": "9:16",
+      "veo_clip_count": 5,
+      "best_for": [
+        "tea & coffee beverages",
+        "solid desserts & bakery",
+        "dual-SKU seasonal launches",
+        "cosmetics & consumer products"
+      ],
+      "path": "packs/pack_01_eight_act_fastcut",
+      "blueprint": "packs/pack_01_eight_act_fastcut/blueprint.md",
+      "manifest": "packs/pack_01_eight_act_fastcut/pack.json",
+      "brand_schema": "packs/pack_01_eight_act_fastcut/brand_config.schema.json",
+      "status": "active"
+    }
+  ]
+}
